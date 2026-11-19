@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login | Group A</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="validation.js" defer></script>
+</head>
+<body>
+  <main class="login-card">
+    <header>
+      <span class="badge">SWE2106 · GROUP A</span>
+      <h1>Student Information System</h1>
+      <p class="intro">Enter your registration number and password to log in.</p>
+    </header>
+
+    <!-- We show our own JavaScript messages instead of browser pop-ups. -->
+    <form id="loginForm" novalidate>
+      <label for="registrationNumber">Student registration number</label>
+      <input id="registrationNumber" name="registrationNumber" type="text"
+        placeholder="2024/BSE/001" autocomplete="username"
+        aria-describedby="registrationHint registrationError" required>
+      <p id="registrationHint" class="hint">Use the format YYYY/BSE/NNN.</p>
+      <p id="registrationError" class="field-error" aria-live="polite"></p>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password"
+        autocomplete="current-password" minlength="8"
+        aria-describedby="passwordHint passwordError" required>
+      <p id="passwordHint" class="hint">At least eight characters.</p>
+      <p id="passwordError" class="field-error" aria-live="polite"></p>
+
+      <button id="loginButton" type="submit">Log in</button>
+
+      <!-- Validation success and server feedback are shown separately. -->
+      <p id="validationMessage" class="validation-message" role="status"></p>
+      <p id="serverMessage" class="server-message" role="status"></p>
+    </form>
+
+    <noscript><p class="field-error">Enable JavaScript to use this login demonstration.</p></noscript>
+
+    <aside class="demo-note">
+      <h2>Demonstration account</h2>
+      <p>Registration number: <strong>2024/BSE/001</strong><br>
+         Password: <strong>student123</strong></p>
+      <p class="hint">A fictional account for the class presentation.</p>
+    </aside>
+
+    <footer>Client-side and server-side validation assessment</footer>
+  </main>
+</body>
+</html>
