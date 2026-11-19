@@ -31,6 +31,22 @@ The fictional account is created on first startup. Its password is hashed with b
 
 Actual group members and their full registration numbers are listed in GROUP_MEMBERS.md. The login validation follows the assignment's YYYY/BSE/NNN format and does not accept a /PS suffix.
 
+## How login uses the existing student record
+
+This assignment implements login for existing students. It does not implement account registration.
+
+1. On first startup, the setup code creates the fictional demonstration account shown above. This prepares a record for testing; it is not caused by someone submitting the login form.
+2. On the login page, type `2024/BSE/001` and `student123` yourself. The page does not display the stored student record or advertise the test credentials.
+3. The browser checks the registration-number format and minimum password length before sending a request.
+4. The server searches the database for that registration number and compares the entered password with the stored bcrypt hash.
+5. Correct credentials return HTTP 200 and display "Login successful." An unknown student or incorrect password returns HTTP 401.
+
+Submitting the login form never inserts a new student record. Successful and failed login attempts leave the student record count unchanged. The assignment specifically requires HTTP 401 when a student does not exist, so automatically creating that student during login would contradict the required behaviour.
+
+For example, `2025/BSE/062` has a valid format but fails authentication in the supplied demonstration database because it has no matching student record. Listing a member in GROUP_MEMBERS.md does not create a login account for them.
+
+The demo-account panel and assessment footer have been removed from the login page. The test account remains in the database so the group can demonstrate successful authentication. Its credentials remain documented here for the presenters. To show how the record is stored, open `data/students.sqlite` separately in a SQLite viewer; the database stores the hash, not the plain-text password.
+
 ## Files to explain
 
 | File | Purpose |
@@ -70,6 +86,14 @@ Content-Type: application/json
 Malformed JSON also returns 400. Requests exceeding the configured body-size limit return 413. Unknown student and incorrect password use the same message. Neither the password nor its hash is returned.
 
 The route checks credentials and returns the JSON response requested by the assignment. It does not create a persistent session, issue a token, or implement a student dashboard.
+
+## Testing with Postman
+
+Import `Group_A_Login.postman_collection.json` into Postman. Start this project with `npm start` and keep the server running. The collection uses `http://localhost:3000` by default; change its `baseUrl` variable if your server uses another port.
+
+Open the imported collection and send a request, or run all seven requests using the collection runner. Each request checks its expected HTTP status and JSON message. The collection covers success, missing password, empty fields, invalid registration format, short password, wrong password and an unknown student. No request creates a student. Browser validation must be tested separately in the browser.
+
+If using Postman in a web browser, select the Desktop Agent to reach your localhost server, or use the Postman desktop application.
 
 ## Tests
 
