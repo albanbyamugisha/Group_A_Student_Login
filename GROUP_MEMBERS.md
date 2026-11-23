@@ -13,6 +13,6 @@ SWE2106: Internet Technology and Website Design
 | 7 | Ocero Brian | 2025/BSE/141/PS |
 | 8 | Nsubuga Francis | 2025/BSE/243/PS |
 | 9 | Arusio Simon Peter | 2025/BSE/041/PS |
-| 10 | MPIIMA RODNEY EZRA | 2019/BSE/013/PS |
+| 10 | Mpiima Rodney Ezra | 2019/BSE/013/PS |
 
 The full registration numbers above identify the group members. The login form follows the assignment's separate example format, YYYY/BSE/NNN, without /PS.
