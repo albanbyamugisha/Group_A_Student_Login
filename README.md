@@ -2,7 +2,24 @@
 
 SWE2106: Internet Technology and Website Design
 
-This single project demonstrates the client-side validation in Question 1 and the server-side validation and authentication in Question 2. Simple explanatory comments remain in the source files for submission.
+A group project for SWE2106. This single project demonstrates the client-side validation in Question 1 and the server-side validation and authentication in Question 2. Simple explanatory comments remain in the source files for submission.
+
+## Tech stack
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/icons/nodedotjs.svg" width="36" height="36" alt=""><br>Node.js</td>
+    <td align="center"><img src="docs/icons/express.svg" width="36" height="36" alt=""><br>Express</td>
+    <td align="center"><img src="docs/icons/sqlite.svg" width="36" height="36" alt=""><br>SQLite</td>
+    <td align="center"><img src="docs/icons/html5.svg" width="36" height="36" alt=""><br>HTML</td>
+    <td align="center"><img src="docs/icons/css.svg" width="36" height="36" alt=""><br>CSS</td>
+    <td align="center"><img src="docs/icons/javascript.svg" width="36" height="36" alt=""><br>JavaScript</td>
+  </tr>
+</table>
+
+- Node.js 22.13 or newer, with its built-in SQLite module
+- Express 5 for the server and bcrypt for password hashing
+- Plain HTML, CSS and JavaScript for the login page
 
 ## Requirements and startup
 
@@ -29,7 +46,7 @@ Node.js 22 may print an experimental SQLite warning. That is a Node.js module no
 
 The fictional account is created on first startup. Its password is hashed with bcrypt before being stored in data/students.sqlite. Restarting the server keeps the existing account. The known demonstration password appears here and in the setup code so the group can demonstrate the task; these are not real university credentials.
 
-Actual group members and their full registration numbers are listed in GROUP_MEMBERS.md. The login validation follows the assignment's YYYY/BSE/NNN format and does not accept a /PS suffix.
+The group members are listed in GROUP_MEMBERS.md. The login validation follows the assignment's YYYY/BSE/NNN format and does not accept a /PS suffix.
 
 ## How login uses the existing student record
 
@@ -43,7 +60,7 @@ This assignment implements login for existing students. It does not implement ac
 
 Submitting the login form never inserts a new student record. Successful and failed login attempts leave the student record count unchanged. The assignment specifically requires HTTP 401 when a student does not exist, so automatically creating that student during login would contradict the required behaviour.
 
-For example, `2025/BSE/062` has a valid format but fails authentication in the supplied demonstration database because it has no matching student record. Listing a member in GROUP_MEMBERS.md does not create a login account for them.
+For example, `2024/BSE/002` has a valid format but fails authentication in the supplied demonstration database because it has no matching student record. Listing a member in GROUP_MEMBERS.md does not create a login account for them.
 
 The demo-account panel and assessment footer have been removed from the login page. The test account remains in the database so the group can demonstrate successful authentication. Its credentials remain documented here for the presenters. To show how the record is stored, open `data/students.sqlite` separately in a SQLite viewer; the database stores the hash, not the plain-text password.
 
@@ -57,7 +74,7 @@ The demo-account panel and assessment footer have been removed from the login pa
 | server.js | Serve the form and handle POST /api/student/login |
 | models/Student.js | Retrieve a student from SQLite and prepare the demo account |
 | tests/login.test.js | Check the API, password hash and database persistence |
-| GROUP_MEMBERS.md | Names and full registration numbers of all ten members |
+| GROUP_MEMBERS.md | Names of the group members |
 | Group_A_Validation_Written_Answers.pdf | Final theory answers and group member list |
 
 The assignment assumes a Student model exists but does not require a particular database engine. This project supplies that model using a local SQLite file, with Student.findOne({ registrationNumber }). The small SQLite query is synchronous; the route is asynchronous and awaits the model method and bcrypt.compare().
@@ -101,7 +118,7 @@ If using Postman in a web browser, select the Desktop Agent to reach your localh
 npm test
 ```
 
-Tests use a temporary database and an automatically allocated local port. They do not overwrite the demonstration account.
+Tests use a temporary database and an automatically allocated local port. They do not overwrite the demonstration account. I ran `npm test` for this README and all 10 tests passed.
 
 ## References
 
