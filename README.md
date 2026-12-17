@@ -4,7 +4,18 @@ SWE2106: Internet Technology and Website Design
 
 A group project for SWE2106. This single project demonstrates the client-side validation in Question 1 and the server-side validation and authentication in Question 2. Simple explanatory comments remain in the source files for submission.
 
-## Built with
+## Tech stack
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/icons/nodedotjs.svg" width="36" height="36" alt=""><br>Node.js</td>
+    <td align="center"><img src="docs/icons/express.svg" width="36" height="36" alt=""><br>Express</td>
+    <td align="center"><img src="docs/icons/sqlite.svg" width="36" height="36" alt=""><br>SQLite</td>
+    <td align="center"><img src="docs/icons/html5.svg" width="36" height="36" alt=""><br>HTML</td>
+    <td align="center"><img src="docs/icons/css.svg" width="36" height="36" alt=""><br>CSS</td>
+    <td align="center"><img src="docs/icons/javascript.svg" width="36" height="36" alt=""><br>JavaScript</td>
+  </tr>
+</table>
 
 - Node.js 22.13 or newer, with its built-in SQLite module
 - Express 5 for the server and bcrypt for password hashing
